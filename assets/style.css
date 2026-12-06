@@ -123,3 +123,25 @@ h1.small { font-size: clamp(38px, 8.2vw, 104px); }
 td .withthumb { max-width: 100%; }
 #c-cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .podium .val.txt { font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; margin: 4px 0; }
+
+/* ---------- Fiche artiste ---------- */
+.chips { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { border: 1.5px solid var(--line); border-radius: 100px; padding: 6px 14px; font-size: 14px; }
+.chips b { text-transform: uppercase; font-size: 12px; margin-right: 4px; }
+.extlinks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 24px; font-size: 14px; }
+.extlinks a { border: 1.5px solid var(--line); border-radius: 100px; padding: 6px 16px; text-decoration: none; font-weight: 600; text-transform: uppercase; font-size: 13px; }
+.extlinks a:hover { background: var(--fg); color: var(--bg); }
+.split { display: flex; gap: 4px; margin-top: 12px; }
+.split .seg { min-width: 0; } .split .seg i { display: block; height: 18px; border-radius: 100px; }
+.split .seg span { display: block; font-size: 13px; font-weight: 600; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.discs { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px 14px; }
+.disc { display: grid; gap: 4px; text-decoration: none; align-content: start; min-width: 0; }
+.disc .thumb { width: 100%; aspect-ratio: 1; border-radius: 14px; border: 1.5px solid var(--line); font-size: 40px; }
+.disc b { font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; } .disc small { font-size: 12.5px; color: var(--muted); }
+a.disc:hover .thumb { outline: 3px solid var(--c1); outline-offset: 2px; }
+.rel { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 22px 12px; }
+.relitem { display: grid; justify-items: center; text-align: center; gap: 5px; text-decoration: none; }
+.relitem b { font-size: 14px; text-transform: uppercase; line-height: 1.15; } .relitem small { font-size: 12px; color: var(--muted); }
+.relitem:hover .thumb { outline: 3px solid var(--c1); outline-offset: 3px; }
+#art-head > p:first-child a { font-size: 13px; text-transform: uppercase; font-weight: 600; text-decoration: none; }
+.split > i { display: block; height: 18px; border-radius: 100px; min-width: 6px; }

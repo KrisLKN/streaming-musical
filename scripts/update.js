@@ -55,7 +55,7 @@ async function classement(code) {
 }
 async function youtube() {
   // nom, vues cumulées en millions, nombre de vidéos à plus de 100 millions de vues
-  const out = rows(await page('https://kworb.net/youtube/archive.html')).map((c) => [decode(c[0]), num(c[1]), num(c[2])]).filter((a) => a[0] && a[1] != null);
+  const out = rows(await page('https://kworb.net/youtube/archive.html')).map((c) => [decode(c[0]), num(c[1]), num(c[2]), (c[0].match(/artist\/([a-z0-9_-]+)\.html/i) || [])[1] || '']).filter((a) => a[0] && a[1] != null);
   if (out.length < 200) throw new Error('YouTube : seulement ' + out.length + ' lignes');
   return out;
 }
@@ -77,6 +77,46 @@ async function deezer() {
   if (liste.length < 20) throw new Error('Deezer : seulement ' + liste.length + ' lignes');
   return { date: '', liste };
 }
+// ---------- Fiches détaillées des artistes les plus écoutés ----------
+// Pour chacun : ses titres et albums sur Spotify, ses vidéos sur YouTube (source : kworb.net).
+// Les 200 premiers sont relus chaque jour ; les suivants par tranches de 100, à tour de rôle :
+// tous les artistes suivis ont ainsi une fiche, rafraîchie au moins une fois toutes les quatre semaines.
+const NB_FICHES = 200, TRANCHE = 100;
+function lignesApres(html, repere) {
+  const i = html.indexOf(repere); if (i < 0) return [];
+  const bloc = html.slice(i).split('</table>')[0];
+  return bloc.split(/<tr[^>]*>/).slice(1).map((tr) => [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1])).filter((c) => c.length >= 3);
+}
+async function fiches(live) {
+  const dir = path.join(root, 'data', 'artistes'); fs.mkdirSync(dir, { recursive: true });
+  const slugs = {}; for (const y of live.youtube) if (y[3]) slugs[norm(y[0])] = y[3];
+  const garder = new Set(); let faites = 0;
+  const reste = live.artistes.slice(NB_FICHES), tours = Math.max(1, Math.ceil(reste.length / TRANCHE)), tour = Math.floor(Date.now() / 86400000) % tours;
+  for (const art of live.artistes) if (/^[A-Za-z0-9]+$/.test(art[0])) garder.add(art[0] + '.js');
+  for (const art of live.artistes.slice(0, NB_FICHES).concat(reste.slice(tour * TRANCHE, (tour + 1) * TRANCHE))) {
+    const id = art[0]; if (!/^[A-Za-z0-9]+$/.test(id)) continue;
+    try {
+      const fiche = { id, nom: art[1], maj: new Date().toISOString(), titres: [], albums: [], videos: [] };
+      // titre, écoutes cumulées, écoutes par jour, 1 si l'artiste est invité, identifiant Spotify du titre
+      fiche.titres = lignesApres(await page('https://kworb.net/spotify/artist/' + id + '_songs.html'), 'Song Title').slice(0, 40).map((c) => {
+        const t = decode(c[0]); return [t.replace(/^\*\s*/, ''), num(c[1]), num(c[2]), /^\*/.test(t) ? 1 : 0, (c[0].match(/track\/([A-Za-z0-9]+)/) || [])[1] || ''];
+      }).filter((t) => t[0] && t[1] != null);
+      await pause(200);
+      fiche.albums = lignesApres(await page('https://kworb.net/spotify/artist/' + id + '_albums.html'), 'Album Title').slice(0, 25).map((c) => [decode(c[0]), num(c[1]), num(c[2])]).filter((t) => t[0] && t[1] != null);
+      await pause(200);
+      const slug = slugs[norm(art[1])];
+      if (slug) {
+        try { fiche.videos = rows(await page('https://kworb.net/youtube/artist/' + slug + '.html')).slice(0, 15).map((c) => [decode(c[0]), num(c[1]), num(c[2]), decode(c[3] || '')]).filter((v) => v[0] && v[1] != null); } catch (e) {}
+        await pause(200);
+      }
+      if (fiche.titres.length) { fs.writeFileSync(path.join(dir, id + '.js'), 'window.STREAMING_ARTISTE = ' + JSON.stringify(fiche) + ';' + String.fromCharCode(10)); faites++; }
+    } catch (e) { console.error('Fiche ' + art[1] + ' : ' + e.message); await pause(1500); }
+  }
+  for (const f of fs.readdirSync(dir)) if (!garder.has(f)) fs.unlinkSync(path.join(dir, f));
+  console.log('fiches : ' + faites + ' artistes détaillés');
+  return [...garder].filter((f) => fs.existsSync(path.join(dir, f))).map((f) => f.replace(/\.js$/, ''));
+}
+
 // ---------- Images (photos d'artistes et pochettes) via l'API Deezer ----------
 // On ne stocke que l'identifiant de l'image ; l'adresse complète est reconstruite par la page.
 const norm = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim();
@@ -143,6 +183,8 @@ function csv() {
     classements: { spotify_monde: monde, spotify_france: france, apple_monde: am, apple_france: af, deezer_monde: dz } };
   try { live.images = await images(live); Object.assign(live.images.t, Object.fromEntries(Object.entries(deezer.pochettes || {}).filter(([k]) => !live.images.t[k]))); }
   catch (e) { live.images = anciennes(); console.error('Images non mises à jour : ' + e.message); }
+  if (!process.argv.includes('--sans-fiches')) { try { live.fiches = await fiches(live); } catch (e) { console.error('Fiches non mises à jour : ' + e.message); } }
+  if (!live.fiches) { try { live.fiches = fs.readdirSync(path.join(root, 'data', 'artistes')).map((f) => f.replace(/\.js$/, '')); } catch (e) { live.fiches = []; } }
   fs.mkdirSync(path.join(root, 'data', 'live'), { recursive: true });
   fs.writeFileSync(path.join(root, 'data', 'live', 'live.js'), '// Fichier généré par scripts/update.js : ne pas modifier à la main.\nwindow.STREAMING_LIVE = ' + JSON.stringify(live) + ';\n');
   console.log('live.js : ' + yt.length + ' artistes YouTube, ' + am.liste.length + '/' + af.liste.length + ' titres Apple Music, ' + dz.liste.length + ' titres Deezer, ' + a.length + ' artistes, ' + t.length + ' titres, classements du ' + monde.date + ' (monde) et du ' + france.date + ' (France)');

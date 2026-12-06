@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fiche artiste | Le streaming musical en chiffres</title>
+<meta name="description" content="Chercher un artiste et voir ses écoutes cumulées sur Spotify, ses vues YouTube et son profil Deezer.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html" aria-current="page">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<main>
+<section class="blk dark hero"><div class="in">
+  <p class="lead" id="art-empty" hidden>Aucun artiste sélectionné. <a href="artistes.html">Chercher un artiste</a></p>
+  <div id="art-head">
+    <p><a href="artistes.html">← Tous les artistes</a></p>
+    <div class="arthead"><div id="a-photo" hidden></div><div><p class="eyebrow"><span id="art-rank"></span><span id="art-genre" hidden></span></p><h1 class="small" id="art-name"></h1></div></div>
+    <p class="lead" id="art-bio" hidden></p>
+    <p class="credit" id="art-bio-src" hidden></p>
+    <div class="grid kpis" id="art-key"></div>
+    <div id="art-charts-box" hidden><h3 id="art-charts-title" style="margin-top:28px"></h3><ul class="chips" id="art-charts"></ul></div>
+    <p class="extlinks" id="art-links" hidden><span>Ouvrir sur :</span> </p>
+  </div>
+</div></section>
+<section class="blk mint" id="sec-spotify" hidden><div class="in">
+  <h2>Sur Spotify</h2>
+  <p class="sub">Écoutes cumulées depuis l'arrivée de l'artiste sur la plateforme, relevées chaque jour.</p>
+  <div class="grid kpis" id="sp-cards" style="margin-top:0"></div>
+  <div class="card" style="margin-top:14px"><h3>Comment ces écoutes se répartissent</h3><div class="split" id="sp-split"></div><div class="legend" id="sp-split-legend" style="margin:10px 0 0"></div></div>
+  <div class="grid two" style="margin-top:14px">
+    <div class="card scroll" id="sp-titres-box" hidden><h3>Ses titres les plus écoutés</h3>
+      <table id="tb-sp-titres"><thead><tr><th class="n">#</th><th>Titre</th><th class="n">Écoutes</th><th class="n">Par jour</th></tr></thead><tbody></tbody></table>
+      <p style="margin-top:12px"><button class="btn" id="sp-more" type="button" hidden>Afficher tous les titres</button></p>
+    </div>
+    <div class="card scroll" id="sp-albums-box" hidden><h3>Ses albums les plus écoutés</h3>
+      <table id="tb-sp-albums"><thead><tr><th class="n">#</th><th>Album</th><th class="n">Écoutes</th><th class="n">Par jour</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+  <p class="credit" id="sp-note"></p>
+</div></section>
+<section class="blk cream" id="sec-youtube" hidden><div class="in">
+  <h2>Sur YouTube</h2>
+  <p class="sub">Vues des clips officiels de l'artiste.</p>
+  <div class="grid kpis" id="yt-cards" style="margin-top:0"></div>
+  <div class="card scroll" id="yt-box" style="margin-top:14px" hidden><h3>Ses vidéos les plus vues</h3>
+    <table id="tb-yt"><thead><tr><th class="n">#</th><th>Vidéo</th><th class="n">Vues</th><th class="n">Vues de la veille</th><th class="n">Mise en ligne</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
+<section class="blk dark" id="sec-deezer" hidden><div class="in">
+  <h2>Sur Deezer</h2>
+  <p class="sub" id="dz-note"></p>
+  <div class="grid kpis" id="dz-cards" style="margin-top:0"></div>
+  <div class="card scroll" id="dz-box" style="margin-top:14px" hidden><h3>Ses titres les plus populaires</h3>
+    <table id="tb-dz"><thead><tr><th class="n">#</th><th>Titre</th><th>Album</th><th class="n">Durée</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
+<section class="blk mint" id="sec-apple" hidden><div class="in">
+  <h2>Sur Apple Music</h2>
+  <p class="sub" id="ap-note"></p>
+  <div class="grid kpis" id="ap-cards" style="margin-top:0"></div>
+  <div id="ap-box" hidden><h3 style="margin:26px 0 12px">Ses sorties les plus récentes</h3><div class="discs" id="ap-grid"></div></div>
+</div></section>
+<section class="blk cream" id="sec-disco" hidden><div class="in">
+  <h2>Toute la<br>discographie</h2>
+  <p class="sub">Toutes les sorties de l'artiste référencées par Deezer, de la plus récente à la plus ancienne.</p>
+  <div class="grid kpis" id="di-cards" style="margin-top:0"></div>
+  <div class="card" id="di-chart" style="margin-top:14px" hidden><h3>Sorties par année</h3><div class="chart" id="ch-years"></div></div>
+  <div class="tabs" role="group" aria-label="Filtrer la discographie">
+    <button type="button" data-disc="tous">Tout</button><button type="button" data-disc="album">Albums</button><button type="button" data-disc="ep">EP</button><button type="button" data-disc="single">Singles</button>
+  </div>
+  <p class="muted" id="di-count"></p>
+  <div class="discs" id="di-grid"></div>
+  <p style="margin-top:18px"><button class="btn" id="di-more" type="button" hidden>Afficher plus de sorties</button></p>
+</div></section>
+<section class="blk dark" id="sec-related" hidden><div class="in">
+  <h2>Artistes<br>proches</h2>
+  <p class="sub">Ceux que les auditeurs de cet artiste écoutent aussi, selon Deezer.</p>
+  <div class="rel" id="rel"></div>
+  <p class="credit">Images : photos et pochettes fournies par Deezer et Apple.</p>
+</div></section>
+<footer class="blk dark"><div class="in"><p><span data-maj></span> · chiffres de marché mis à jour à chaque publication des rapports.</p>Site indépendant, sans lien avec les plateformes citées. Sources : <a href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">IFPI, Global Music Report 2026</a> · <a href="https://www.musicbusinessworldwide.com/the-music-industry-is-closing-in-on-a-billion-global-subscribers-with-spotify-out-in-front/">MIDiA Research via Music Business Worldwide</a> · <a href="https://snepmusique.com/">SNEP, bilan 2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm">Spotify, résultats T3 2026</a> · <a href="https://newsroom-deezer.com/">Deezer</a> · <a href="https://www.musicbusinessworldwide.com/tencent-music-generated-1-33b-in-q3-up-5-6-yoy-driven-by-ximalaya-acquisition-concerts-merch-and-super-vip-growth/">Tencent Music</a> · <a href="https://www.musicbusinessworldwide.com/youtube-music-and-premium-surpass-150-million-subscribers-globally/">YouTube</a> · <a href="https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/">Loud &amp; Clear 2026</a> · <a href="https://www.demandsage.com/spotify-stats/">DemandSage</a> · <a href="https://kworb.net/">Kworb</a> · <a href="https://developers.deezer.com/api">API Deezer</a>.</div></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/live/live.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/artiste.js"></script>
+</body>
+</html>

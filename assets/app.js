@@ -137,6 +137,8 @@
     });
   }
 
+  window.SD = { LIVE: LIVE, IMG: IMG, fr: fr, sign: sign, listens: listens, norm: norm, el: el, h: h, kcard: kcard, fill: fill, thumb: thumb, artThumb: artThumb, trkThumb: trkThumb, withThumb: withThumb, drawBars: drawBars, drawH: drawH, longDate: longDate, redraws: redraws };
+
   // ---------- Date de mise à jour ----------
   document.querySelectorAll('[data-maj]').forEach(function (e) {
     e.textContent = LIVE ? 'Écoutes mises à jour le ' + longDate(LIVE.maj) : 'Données d’écoute indisponibles';
@@ -155,7 +157,7 @@
     if (strip) {
       var row = h('div', { class: 'row' }), list = LIVE.artistes.slice(0, 60).filter(function (a) { return IMG.a[norm(a[1]).trim()]; }).slice(0, 16);
       list.concat(list).forEach(function (a, i) {
-        var l = h('a', { href: 'artistes.html#' + encodeURIComponent(a[0]) }); if (i >= list.length) { l.setAttribute('aria-hidden', 'true'); l.setAttribute('tabindex', '-1'); }
+        var l = h('a', { href: 'artiste.html#' + encodeURIComponent(a[0]) }); if (i >= list.length) { l.setAttribute('aria-hidden', 'true'); l.setAttribute('tabindex', '-1'); }
         l.appendChild(artThumb(a[1], 84)); l.appendChild(h('b', {}, a[1])); l.appendChild(h('small', {}, listens(a[2]) + ' d’écoutes')); row.appendChild(l);
       });
       strip.appendChild(row);
@@ -253,7 +255,7 @@
   // ---------- Page Artistes ----------
   if (el('q') && LIVE) (function () {
     var A = LIVE.artistes, index = A.map(function (a, i) { return { a: a, i: i, n: norm(a[1]) }; });
-    var q = el('q'), sugg = el('sugg'), panel = el('artist'), shown = 0, token = 0;
+    var q = el('q'), sugg = el('sugg'), shown = 0;
     var YT = {}; (LIVE.youtube || []).forEach(function (y, i) { YT[norm(y[0])] = { v: y[1], n: y[2], rank: i + 1 }; });
     function find(text) {
       var t = norm(text.trim()), st = [], inc = [];
@@ -269,68 +271,18 @@
         var li = h('li'); li.appendChild(b); sugg.appendChild(li);
       });
       if (q.value.trim() && !res.length) {
-        var li = h('li', { class: 'none' }, 'Aucun résultat parmi les ' + fr(A.length) + ' artistes les plus écoutés. Appuyez sur Entrée pour chercher sur Deezer.'); sugg.appendChild(li);
+        var li = h('li', { class: 'none' }, 'Aucun résultat parmi les ' + fr(A.length) + ' artistes les plus écoutés. Appuyez sur Entrée pour ouvrir sa fiche avec les données Deezer et Apple Music.'); sugg.appendChild(li);
       }
       return res;
     }
-    function jsonp(url, cb) {
-      var name = 'dz' + Date.now() + Math.floor(Math.random() * 1e5), sc = document.createElement('script'), done = false;
-      function end(d) { if (done) return; done = true; clearTimeout(timer); window[name] = function () {}; sc.remove(); cb(d); }
-      var timer = setTimeout(function () { end(null); }, 7000);
-      window[name] = end; sc.onerror = function () { end(null); };
-      sc.src = url + (url.indexOf('?') < 0 ? '?' : '&') + 'output=jsonp&callback=' + name; document.head.appendChild(sc);
-    }
-    function deezer(name, my) {
-      var box = el('dz'); box.replaceChildren(h('p', { class: 'muted' }, 'Recherche du profil Deezer…'));
-      jsonp('https://api.deezer.com/search/artist?q=' + encodeURIComponent(name) + '&limit=1', function (d) {
-        if (my !== token) return;
-        var a = d && d.data && d.data[0];
-        if (!a) { box.replaceChildren(h('p', { class: 'muted' }, d ? 'Aucun profil Deezer trouvé pour ce nom.' : 'Deezer ne répond pas pour le moment : les informations en direct ne sont pas disponibles.')); return; }
-        var head = h('div', { class: 'dzhead' }), ph = el('a-photo');
-        if (typeof a.picture_big === 'string' && a.picture_big.indexOf('https://') === 0) { var im = h('img', { src: a.picture_big, alt: 'Photo de ' + a.name }); im.addEventListener('error', function () { im.remove(); }); ph.replaceChildren(im); ph.hidden = false; }
-        var txt = h('div'); txt.appendChild(h('h3', {}, 'Sur Deezer : ' + a.name));
-        txt.appendChild(h('p', { class: 'big' }, fr(a.nb_fan || 0) + ' fans')); txt.appendChild(h('p', { class: 'muted' }, fr(a.nb_album || 0) + ' albums · chiffres lus en direct'));
-        head.appendChild(txt); box.replaceChildren(head);
-        jsonp('https://api.deezer.com/artist/' + encodeURIComponent(a.id) + '/top?limit=5', function (t) {
-          if (my !== token || !t || !t.data || !t.data.length) return;
-          box.appendChild(h('h3', {}, 'Titres les plus populaires sur Deezer'));
-          var ol = h('ol', { class: 'tracks' });
-          t.data.forEach(function (tr) { var li = h('li'); li.appendChild(h('b', {}, tr.title)); li.appendChild(document.createTextNode(tr.album && tr.album.title ? ' · ' + tr.album.title : '')); ol.appendChild(li); });
-          box.appendChild(ol);
-        });
-      });
-    }
-    function show(it, quiet) {
-      var a = it.a, my = ++token; sugg.replaceChildren(); q.value = a[1]; el('a-photo').hidden = true; el('a-photo').replaceChildren();
-      el('a-name').textContent = a[1];
-      el('a-rank').textContent = 'N° ' + fr(it.i + 1) + ' des artistes les plus écoutés sur Spotify';
-      el('a-cards').replaceChildren();
-      kcard('a-cards', 'Écoutes cumulées sur Spotify', listens(a[2]).replace(/ (Md|M)$/, ''), a[2] >= 1000 ? 'Md' : 'M', '', 'tous titres confondus');
-      kcard('a-cards', 'Écoutes par jour', fr(a[3], 2), 'M', '', 'dernière journée mesurée');
-      kcard('a-cards', 'En artiste principal', listens(a[4] || 0).replace(/ (Md|M)$/, ''), (a[4] || 0) >= 1000 ? 'Md' : 'M', '', fr((a[4] || 0) / a[2] * 100, 0) + ' % du total');
-      kcard('a-cards', 'En solo', listens(a[5] || 0).replace(/ (Md|M)$/, ''), (a[5] || 0) >= 1000 ? 'Md' : 'M', '', 'sans autre artiste crédité');
-      kcard('a-cards', 'En invité', listens(a[6] || 0).replace(/ (Md|M)$/, ''), (a[6] || 0) >= 1000 ? 'Md' : 'M', '', 'sur les titres d’autres artistes');
-      var y = YT[norm(a[1])];
-      if (y) kcard('a-cards', 'Vues cumulées sur YouTube', listens(y.v).replace(/ (Md|M)$/, ''), y.v >= 1000 ? 'Md' : 'M', '', 'n° ' + fr(y.rank) + ' sur YouTube · ' + fr(y.n || 0) + ' vidéos à plus de 100 M de vues');
-      var link = el('a-link'); link.hidden = !a[0]; if (a[0]) link.href = 'https://open.spotify.com/artist/' + encodeURIComponent(a[0]);
-      el('a-none').hidden = true; el('a-found').hidden = false; panel.hidden = false;
-      if (a[0] && history.replaceState) history.replaceState(null, '', '#' + a[0]);
-      deezer(a[1], my);
-      if (!quiet) panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    function deezerOnly(text) {
-      var my = ++token; sugg.replaceChildren(); el('a-photo').hidden = true; el('a-photo').replaceChildren();
-      el('a-name').textContent = text; el('a-rank').textContent = 'Hors des ' + fr(A.length) + ' artistes les plus écoutés sur Spotify';
-      el('a-found').hidden = true; el('a-none').hidden = false; panel.hidden = false;
-      deezer(text, my); panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    function show(it) { location.href = 'artiste.html#' + encodeURIComponent(it.a[0]); }
+    function deezerOnly(text) { location.href = 'artiste.html#q=' + encodeURIComponent(text); }
     q.addEventListener('input', suggest);
     el('search').addEventListener('submit', function (e) { e.preventDefault(); var res = suggest(); if (res.length) show(res[0]); else if (q.value.trim()) deezerOnly(q.value.trim()); });
     function more() {
       var tb = document.querySelector('#tb-artists tbody');
       index.slice(shown, shown + 50).forEach(function (it) {
-        var tr = h('tr'), b = h('button', { type: 'button', class: 'linkbtn' }, it.a[1]);
-        b.addEventListener('click', function () { show(it); });
+        var tr = h('tr'), b = h('a', { href: 'artiste.html#' + encodeURIComponent(it.a[0]), class: 'linkbtn' }, it.a[1]);
         var td = h('td'); td.appendChild(withThumb(artThumb(it.a[1], 38), b));
         tr.appendChild(h('td', { class: 'n' }, it.i + 1)); tr.appendChild(td);
         tr.appendChild(h('td', { class: 'n' }, listens(it.a[2]))); tr.appendChild(h('td', { class: 'n' }, fr(it.a[3], 2) + ' M'));
@@ -340,8 +292,6 @@
     }
     el('more').addEventListener('click', more); more();
     el('count').textContent = fr(A.length);
-    var id = location.hash.slice(1), start = id && index.filter(function (it) { return it.a[0] === id; })[0];
-    if (start) show(start, true);
   })();
 
   // ---------- Page Classements ----------
