@@ -1,0 +1,13 @@
+id,indicateur,unite,t3_2025,t2_2026,t3_2026,var_an
+mau,Utilisateurs actifs mensuels (MAU),millions,713,777,788,11
+subs,Abonnés Premium,millions,281,300,306,9
+adsmau,MAU de l'offre gratuite (publicité),millions,446,494,499,12
+rev,Chiffre d'affaires total,M€,4272,4777,4969,16
+rev_premium,Chiffre d'affaires Premium,M€,3835,4331,4487,17
+rev_ads,Chiffre d'affaires publicitaire,M€,437,446,482,10
+gp,Marge brute,M€,1351,1596,1639,21
+gm,Taux de marge brute,%,31.6,33.4,33.0,
+opinc,Résultat opérationnel,M€,582,655,672,15
+opm,Marge opérationnelle,%,13.6,13.7,13.5,
+fcf,Flux de trésorerie disponible,M€,806,797,735,-9
+ni,Résultat net part du groupe,M€,899,545,518,

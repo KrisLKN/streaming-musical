@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources | Le streaming musical en chiffres</title>
+<meta name="description" content="Inventaire des sources de données sur le streaming musical et méthode de mise à jour du tableau de bord.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html" aria-current="page">Sources</a></nav></header>
+<main>
+<section class="blk cream hero"><div class="in">
+  <div class="herogrid">
+    <div>
+  <p class="eyebrow"><span>Méthode</span><span>Sources publiques</span></p>
+  <h1 class="small">Où trouver<br>les <em>données.</em></h1>
+    </div>
+    <div><div class="collage" data-collage="artists"></div></div>
+  </div>
+  <p class="sub">Inventaire des sources de données sur le streaming musical, de ce qu'elles contiennent et de leurs limites. Celles marquées « utilisée ici » alimentent cette page.</p>
+  <div class="card scroll">
+    <table>
+      <thead><tr><th>Source</th><th>Ce qu'on y trouve</th><th>Accès</th><th>Limites</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://kworb.net/">Kworb</a> (utilisée ici, mise à jour chaque jour)</td><td>Écoutes Spotify cumulées et quotidiennes par artiste et par titre, classements quotidiens Spotify et Apple Music par pays, vues YouTube par artiste</td><td>Gratuit, pages publiques</td><td>Compilation non officielle des compteurs publics ; les 3 000 artistes les plus écoutés seulement</td></tr>
+        <tr><td><a href="https://developers.deezer.com/api">API Deezer</a> (utilisée ici, en direct)</td><td>Recherche d'artistes, nombre de fans, titres populaires, classement des titres</td><td>Gratuit, sans clé</td><td>Pas de nombre d'écoutes ; quota d'appels</td></tr>
+        <tr><td><a href="https://www.ifpi.org/">IFPI</a>, Global Music Report (utilisée ici)</td><td>Revenus mondiaux de la musique enregistrée par format, région et pays, nombre d'abonnés payants</td><td>Synthèse gratuite chaque mois de mars ; rapport complet payant</td><td>Chiffres de l'industrie du disque, revenus des labels uniquement</td></tr>
+        <tr><td><a href="https://www.midiaresearch.com/">MIDiA Research</a> (utilisée ici)</td><td>Parts de marché des plateformes en abonnés, total mondial d'abonnés</td><td>Résumés gratuits, rapports payants</td><td>Modèle d'un cabinet d'études : les chiffres d'Apple et d'Amazon sont estimés</td></tr>
+        <tr><td><a href="https://snepmusique.com/">SNEP</a> (utilisée ici)</td><td>Marché français : chiffre d'affaires, abonnements, volumes d'écoute, classements</td><td>Gratuit, bilans annuels et semestriels</td><td>France uniquement</td></tr>
+        <tr><td>Résultats de Deezer, Tencent Music et Alphabet (YouTube) (utilisée ici)</td><td>Chiffre d'affaires, abonnés, parfois revenu par abonné</td><td>Gratuit, public, chaque trimestre</td><td>Périmètres différents ; Tencent Music ne publie plus ses abonnés depuis 2026 ; Apple et Amazon ne publient rien</td></tr>
+        <tr><td>API des autres plateformes (Deezer, Apple Music, YouTube Data, Last.fm, MusicBrainz)</td><td>Catalogue, classements, popularité, métadonnées ; historique d'écoute personnel avec Last.fm</td><td>Gratuit pour la plupart ; compte développeur payant chez Apple</td><td>Quotas d'appels, pas de nombre d'écoutes détaillé par titre</td></tr>
+        <tr><td><a href="https://investors.spotify.com/">Résultats trimestriels</a> (lettres aux actionnaires, dépôts SEC) (utilisée ici)</td><td>MAU, abonnés, chiffre d'affaires Premium et publicité, marges, résultat, trésorerie, prévisions</td><td>Gratuit, public, chaque trimestre</td><td>Aucun détail par pays ni par âge</td></tr>
+        <tr><td><a href="https://newsroom.spotify.com/loud-and-clear/">Loud &amp; Clear</a> (utilisée ici)</td><td>Redevances versées, nombre d'artistes par palier de revenus</td><td>Gratuit, annuel</td><td>Déclaratif, chiffres avant partage avec labels et éditeurs</td></tr>
+        <tr><td><a href="https://developer.spotify.com/documentation/web-api">API Web Spotify</a></td><td>Catalogue (titres, albums, artistes, playlists, podcasts, livres audio), recherche, et pour son propre compte : titres et artistes favoris, écoutes récentes, bibliothèque</td><td>Compte développeur gratuit, connexion OAuth</td><td>Depuis fin 2024, caractéristiques audio, analyse audio, recommandations et artistes similaires sont fermés aux nouvelles applications ; nouvelles restrictions du mode développement en février 2026</td></tr>
+        <tr><td>Export de ses données personnelles (Compte › Confidentialité)</td><td>Historique d'écoute complet : date, titre, artiste, durée écoutée ; en version étendue : appareil, pays, passage de titre, lecture aléatoire</td><td>Gratuit, sur demande, quelques jours à 30 jours d'attente</td><td>Uniquement son propre compte</td></tr>
+        <tr><td><a href="https://charts.spotify.com/">Spotify Charts</a></td><td>Classements quotidiens et hebdomadaires des titres et artistes, par pays</td><td>Gratuit, compte Spotify requis pour le détail</td><td>Pas d'export en masse officiel</td></tr>
+        <tr><td>Jeux de données Kaggle « Spotify Charts »</td><td>Top 200 et Viral 50 par pays depuis 2017, environ 26 millions de lignes</td><td>Gratuit, compte Kaggle</td><td>Archives figées, plus mises à jour</td></tr>
+        <tr><td>Jeux de données Kaggle / Hugging Face « Spotify Tracks »</td><td>Titres avec genre, popularité et caractéristiques audio (dansabilité, énergie, tempo, valence…)</td><td>Gratuit</td><td>Extraits anciens de l'API, non représentatifs de tout le catalogue</td></tr>
+        <tr><td><a href="https://chartmasters.org/">Chartmasters</a>, Kworb (utilisée ici)</td><td>Écoutes cumulées par artiste et par titre, mises à jour quotidiennement</td><td>Gratuit, sites tiers</td><td>Compilations non officielles des compteurs publics</td></tr>
+        <tr><td>Statista, Similarweb (utilisées ici)</td><td>Parts de marché du streaming, trafic web par pays, démographie estimée</td><td>Partiellement gratuit</td><td>Estimations de tiers, méthodes non publiées en détail</td></tr>
+        <tr><td>Spotify for Artists, Spotify for Creators, Spotify Ads</td><td>Audience détaillée de ses propres titres, podcasts ou campagnes : pays, âge, sources d'écoute</td><td>Gratuit pour les ayants droit</td><td>Limité à ses propres contenus</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ce qui se met<br>à jour seul</h2>
+  <div class="grid two">
+    <div class="card"><h3>Chaque jour, automatiquement</h3><p class="sub">Un programme planifié sur GitHub relit les écoutes par artiste, les titres les plus écoutés et les classements du jour, puis republie le site. Le profil Deezer d'un artiste est lu en direct à chaque recherche.</p></div>
+    <div class="card"><h3>À chaque nouveau rapport, à la main</h3><p class="sub">Les chiffres de marché (IFPI, MIDiA, SNEP), les résultats trimestriels des plateformes, les prix et la rémunération par écoute ne changent que quelques fois par an : il faut modifier le fichier CSV correspondant.</p></div>
+  </div>
+  <details>
+    <summary>Notes sur les données et corrections apportées</summary>
+    <ul>
+      <li>Deux comptages des abonnés payants coexistent : 921,6 millions selon MIDiA Research et 837 millions selon l'IFPI. Les méthodes diffèrent ; cette page retient MIDiA pour rester cohérente avec les parts de marché.</li>
+      <li>La part « Autres services » est calculée : 100 % moins les cinq services publiés par MIDiA.</li>
+      <li>Abonnés déclarés : le chiffre de YouTube regroupe YouTube Music et YouTube Premium, essais gratuits compris ; celui de Tencent Music date de fin 2025.</li>
+      <li>Revenu pour 1 000 écoutes : valeurs centrales d'estimations publiées par des distributeurs et sites spécialisés ; celle de Qobuz vient de son propre chiffre audité de 2024.</li>
+      <li>Les indicateurs Spotify du T3 2026 viennent de la présentation de résultats déposée par Spotify auprès de la SEC le 22 octobre 2026.</li>
+      <li>Les séries historiques de Spotify (utilisateurs, revenus annuels, effectifs) viennent de l'agrégateur DemandSage (page du 4 novembre 2026), qui cite Spotify, Statista, Similarweb et Chartmasters.</li>
+      <li>La série d'utilisateurs commence en 2023 : pour 2021-2022, le tableau de l'agrégateur contenait des valeurs incohérentes et n'a pas été repris.</li>
+      <li>Chiffre d'affaires 2024 : l'agrégateur donne deux valeurs (15,65 et 16,96 Md€) ; la valeur de 15,65 Md€, cohérente avec le détail Premium + publicité, a été retenue.</li>
+      <li>Le chiffre d'affaires Premium annuel est calculé ici comme total moins publicité.</li>
+      <li>Les fichiers CSV sont dans le dossier <a href="data/">data</a> du dépôt.</li>
+    </ul>
+  </details>
+
+  </div></section>
+<footer class="blk dark"><div class="in"><p><span data-maj></span> · chiffres de marché mis à jour à chaque publication des rapports.</p>Site indépendant, sans lien avec les plateformes citées. Sources : <a href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">IFPI, Global Music Report 2026</a> · <a href="https://www.musicbusinessworldwide.com/the-music-industry-is-closing-in-on-a-billion-global-subscribers-with-spotify-out-in-front/">MIDiA Research via Music Business Worldwide</a> · <a href="https://snepmusique.com/">SNEP, bilan 2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm">Spotify, résultats T3 2026</a> · <a href="https://newsroom-deezer.com/">Deezer</a> · <a href="https://www.musicbusinessworldwide.com/tencent-music-generated-1-33b-in-q3-up-5-6-yoy-driven-by-ximalaya-acquisition-concerts-merch-and-super-vip-growth/">Tencent Music</a> · <a href="https://www.musicbusinessworldwide.com/youtube-music-and-premium-surpass-150-million-subscribers-globally/">YouTube</a> · <a href="https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/">Loud &amp; Clear 2026</a> · <a href="https://www.demandsage.com/spotify-stats/">DemandSage</a> · <a href="https://kworb.net/">Kworb</a> · <a href="https://developers.deezer.com/api">API Deezer</a>.</div></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/live/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

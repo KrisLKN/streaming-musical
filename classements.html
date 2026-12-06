@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classements | Le streaming musical en chiffres</title>
+<meta name="description" content="Les titres en tête aujourd'hui sur Spotify, Apple Music et Deezer, et les titres les plus écoutés de tous les temps.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html" aria-current="page">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<main>
+<section class="blk cream hero"><div class="in">
+  <p class="eyebrow"><span>Spotify</span><span>Apple Music</span><span>Deezer</span><span data-maj></span></p>
+  <h1 class="small">Les classements<br>du <em>jour.</em></h1>
+  <p class="lead">Les titres les plus écoutés en ce moment, plateforme par plateforme.</p>
+  <div class="tabs" role="group" aria-label="Choisir un classement">
+    <button type="button" data-chart="spotify_monde">Spotify · Monde</button>
+    <button type="button" data-chart="spotify_france">Spotify · France</button>
+    <button type="button" data-chart="apple_monde">Apple Music · Monde</button>
+    <button type="button" data-chart="apple_france">Apple Music · France</button>
+    <button type="button" data-chart="deezer_monde">Deezer · Monde</button>
+  </div>
+  <p class="muted" id="chart-date"></p>
+  <div class="grid kpis" id="c-cards" style="margin:14px 0"></div>
+  <p class="sub" id="chart-note" hidden>Apple Music et Deezer ne publient pas le nombre d'écoutes de leurs classements : seul l'ordre est connu.</p>
+  <div class="card scroll">
+    <table id="tb-chart"><thead><tr><th class="n">#</th><th class="n">Mouvement</th><th>Titre</th><th>Artiste</th><th class="n">Écoutes du jour</th><th class="n">Écoutes cumulées</th><th class="n">Jours classé</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="credit">Images : photos et pochettes fournies par Deezer.</p>
+</div></section>
+<section class="blk dark"><div class="in">
+  <h2>Depuis<br>toujours</h2>
+  <p class="sub">Les 50 titres les plus écoutés de l'histoire de Spotify, avec leur rythme actuel.</p>
+  <div class="card scroll">
+    <table id="tb-alltime"><thead><tr><th class="n">#</th><th>Titre</th><th>Artiste</th><th class="n">Écoutes cumulées</th><th class="n">Par jour</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
+<footer class="blk dark"><div class="in"><p><span data-maj></span> · chiffres de marché mis à jour à chaque publication des rapports.</p>Site indépendant, sans lien avec les plateformes citées. Sources : <a href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">IFPI, Global Music Report 2026</a> · <a href="https://www.musicbusinessworldwide.com/the-music-industry-is-closing-in-on-a-billion-global-subscribers-with-spotify-out-in-front/">MIDiA Research via Music Business Worldwide</a> · <a href="https://snepmusique.com/">SNEP, bilan 2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm">Spotify, résultats T3 2026</a> · <a href="https://newsroom-deezer.com/">Deezer</a> · <a href="https://www.musicbusinessworldwide.com/tencent-music-generated-1-33b-in-q3-up-5-6-yoy-driven-by-ximalaya-acquisition-concerts-merch-and-super-vip-growth/">Tencent Music</a> · <a href="https://www.musicbusinessworldwide.com/youtube-music-and-premium-surpass-150-million-subscribers-globally/">YouTube</a> · <a href="https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/">Loud &amp; Clear 2026</a> · <a href="https://www.demandsage.com/spotify-stats/">DemandSage</a> · <a href="https://kworb.net/">Kworb</a> · <a href="https://developers.deezer.com/api">API Deezer</a>.</div></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/live/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

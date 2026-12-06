@@ -1,0 +1,38 @@
+name: Mise à jour des données
+
+# Relit chaque jour les écoutes et les classements, puis enregistre le résultat dans le dépôt.
+# GitHub Pages republie le site à chaque enregistrement.
+on:
+  schedule:
+    - cron: "15 6 * * *" # tous les jours à 06 h 15 UTC
+  workflow_dispatch: # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Récupérer les données
+        run: node scripts/update.js
+      - name: Enregistrer si les données ont changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.js data/live/live.js
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Mise à jour quotidienne des données"
+            git push
+          fi

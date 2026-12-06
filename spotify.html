@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotify | Le streaming musical en chiffres</title>
+<meta name="description" content="Spotify en chiffres : utilisateurs, abonnés, revenus, artistes et titres les plus écoutés, redevances.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html" aria-current="page">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<main>
+<section class="blk dark hero"><div class="in">
+  <div class="herogrid">
+    <div>
+  <p class="eyebrow"><span>Résultats trimestriels</span><span>T3 2026</span></p>
+  <h1 class="small">Spotify<br>à la <em>loupe.</em></h1>
+    </div>
+    <div><div class="collage" data-collage="tracks"></div></div>
+  </div>
+  <p class="sub">Le numéro un publie ses comptes chaque trimestre : voici le 3ᵉ trimestre 2026.</p>
+  <div class="grid kpis" id="kpis" role="group" aria-label="Indicateurs clés de Spotify au 3ᵉ trimestre 2026" style="margin:0 0 34px"></div>
+  <h3>Utilisateurs et abonnés</h3>
+  <p class="sub">Utilisateurs actifs mensuels (MAU : personnes ayant utilisé Spotify au moins une fois dans le mois) et abonnés payants Premium, en millions, par trimestre.</p>
+  <div class="card"><div class="chart" id="ch-users"></div></div>
+
+  </div></section>
+<section class="blk cream"><div class="in">
+  <h2>Les revenus<br>de Spotify</h2>
+  <p class="sub">En milliards d'euros, répartis entre abonnements Premium et publicité (offre gratuite).</p>
+  <div class="card"><div class="chart" id="ch-rev"></div></div>
+
+  <h2>Le trimestre<br>en détail</h2>
+  <p class="sub">Compte de résultat et audience, tels que publiés par Spotify pour le 3ᵉ trimestre 2026.</p>
+  <div class="card scroll">
+    <table id="tb-kpi"><thead><tr>
+      <th>Indicateur</th><th>Unité</th><th class="n">T3 2025</th><th class="n">T2 2026</th><th class="n">T3 2026</th><th class="n">Évolution sur un an</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  </div></section>
+<section class="blk dark"><div class="in">
+  <h2>Les plus écoutés<br>sur Spotify</h2>
+  <div class="grid two">
+    <div class="card"><h3>Artistes : écoutes cumulées</h3><p class="sub">Écoutes cumulées sur Spotify, invitations comprises (Kworb, mise à jour chaque jour).</p><div class="chart" id="ch-artists"></div></div>
+    <div class="card scroll"><h3>Titres : écoutes cumulées</h3><p class="sub">Écoutes cumulées sur Spotify (Kworb, mise à jour chaque jour).</p>
+      <table id="tb-songs"><thead><tr><th class="n">#</th><th>Titre</th><th>Artiste</th><th class="n">Écoutes</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  </div></section>
+<section class="blk mint"><div class="in">
+  <h2>Ce que Spotify<br>reverse</h2>
+  <p class="sub">Chiffres 2025 du rapport « Loud &amp; Clear » : ils sont déclarés par Spotify lui-même et concernent les ayants droit (labels, distributeurs, éditeurs), pas le revenu net des artistes.</p>
+  <div class="grid kpis" id="roy"></div>
+
+  <div class="grid two" style="margin-top:14px">
+    <div class="card"><h3>Effectifs de Spotify</h3><p class="sub">Salariés à temps plein en fin d'année.</p><div class="chart" id="ch-staff"></div></div>
+    <div class="card"><h3>D'où vient le trafic web de Spotify</h3><p class="sub">En % des visites de spotify.com, novembre 2026 (estimation Similarweb). Spotify ne publie pas ses utilisateurs par pays.</p><div class="chart" id="ch-traffic"></div></div>
+  </div>
+
+  </div></section>
+<footer class="blk dark"><div class="in"><p><span data-maj></span> · chiffres de marché mis à jour à chaque publication des rapports.</p>Site indépendant, sans lien avec les plateformes citées. Sources : <a href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">IFPI, Global Music Report 2026</a> · <a href="https://www.musicbusinessworldwide.com/the-music-industry-is-closing-in-on-a-billion-global-subscribers-with-spotify-out-in-front/">MIDiA Research via Music Business Worldwide</a> · <a href="https://snepmusique.com/">SNEP, bilan 2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm">Spotify, résultats T3 2026</a> · <a href="https://newsroom-deezer.com/">Deezer</a> · <a href="https://www.musicbusinessworldwide.com/tencent-music-generated-1-33b-in-q3-up-5-6-yoy-driven-by-ximalaya-acquisition-concerts-merch-and-super-vip-growth/">Tencent Music</a> · <a href="https://www.musicbusinessworldwide.com/youtube-music-and-premium-surpass-150-million-subscribers-globally/">YouTube</a> · <a href="https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/">Loud &amp; Clear 2026</a> · <a href="https://www.demandsage.com/spotify-stats/">DemandSage</a> · <a href="https://kworb.net/">Kworb</a> · <a href="https://developers.deezer.com/api">API Deezer</a>.</div></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/live/live.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
