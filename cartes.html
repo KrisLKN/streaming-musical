@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartes | Le streaming musical en chiffres</title>
+<meta name="description" content="Cartes du monde du streaming : où chaque artiste est le plus écouté et ce que chaque pays écoute aujourd'hui sur Spotify.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="cartes.html" aria-current="page">Cartes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<main>
+<section class="blk cream hero"><div class="in">
+  <p class="eyebrow"><span>Spotify</span><span>Pays par pays</span><span data-maj></span></p>
+  <h1 class="small">Où le monde<br><em>écoute.</em></h1>
+  <p class="lead">Ce que chaque pays écoute aujourd'hui, et où chaque artiste trouve son public. Les cartes sont relues chaque jour à partir des classements Spotify nationaux.</p>
+  <div class="grid kpis" id="geo-kpis"></div>
+</div></section>
+<section class="blk dark"><div class="in">
+  <h2>Un artiste,<br>pays par pays</h2>
+  <p class="sub">Cherchez un artiste pour voir où il est le plus écouté.</p>
+  <form id="gsearch" role="search" autocomplete="off">
+    <label class="vh" for="gq">Nom de l'artiste</label>
+    <input id="gq" type="search" placeholder="Nom d'un artiste" autocomplete="off" spellcheck="false">
+    <button class="btn" type="submit">Voir sa carte</button>
+  </form>
+  <ul id="gsugg" aria-label="Suggestions"></ul>
+  <p id="ga-name"></p>
+  <div class="grid kpis" id="ga-cards" style="margin-top:16px"></div>
+  <div class="tabs" role="group" aria-label="Choisir la mesure affichée sur la carte" id="ga-tabs"><button type="button" data-geo="cumul">Écoutes cumulées</button><button type="button" data-geo="jour">Écoutes du jour</button><button type="button" data-geo="part">Part du pays</button></div>
+  <div class="mapgrid">
+    <div class="card"><h3>Carte du monde</h3><p class="sub">Un carré par pays : plus il est foncé, plus l'artiste y est écouté.</p><div id="ga-map"></div></div>
+    <div class="card"><h3>Ses dix premiers pays</h3><p class="sub">Selon la mesure choisie.</p><div class="chart" id="ga-top"></div></div>
+  </div>
+  <p class="credit" id="ga-note"></p>
+</div></section>
+<section class="blk mint"><div class="in">
+  <h2>Pays<br>par pays</h2>
+  <p class="sub">Écoutes des 200 titres en tête sur Spotify dans chaque pays, sur une journée.</p>
+  <div class="mapgrid">
+    <div class="card"><h3>Carte du monde</h3><p class="sub">Un carré par pays : plus il est foncé, plus le volume d'écoutes du top 200 est élevé. Cliquez sur un pays.</p><div id="pm-map"></div></div>
+    <div class="card"><h3 id="pm-title"></h3><p class="sub" id="pm-date"></p><h3 style="font-size:14px;margin-bottom:8px">Artistes les plus écoutés du jour</h3><div class="chart" id="pm-arts"></div></div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><h3>Les dix premiers titres du pays</h3>
+    <table id="tb-pm"><thead><tr><th class="n">#</th><th>Titre</th><th>Artiste</th><th class="n">Écoutes du jour</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
+<section class="blk cream"><div class="in">
+  <h2>Les plus<br>internationaux</h2>
+  <p class="sub">Les artistes présents le même jour dans le classement du plus grand nombre de pays.</p>
+  <div class="card scroll">
+    <table id="tb-inter"><thead><tr><th class="n">#</th><th>Artiste</th><th class="n">Pays</th><th class="n">Écoutes du jour classées</th><th>Premier pays</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
+<section class="blk dark"><div class="in">
+  <h2>Le numéro un<br>de chaque pays</h2>
+  <p class="sub">Le titre en tête du classement Spotify dans chaque pays suivi, du plus grand volume d'écoutes au plus petit.</p>
+  <div class="card scroll">
+    <table id="tb-leaders"><thead><tr><th>Pays</th><th>Titre numéro un</th><th>Artiste</th><th class="n">Écoutes du numéro un</th><th class="n">Écoutes du top 200</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="credit">Lecture : les cartes ne comptent que les écoutes des titres présents dans le top 200 quotidien de chaque pays. Les pays en gris n'ont pas de classement publié. Images : pochettes et photos fournies par Deezer.</p>
+</div></section>
+<footer class="blk dark"><div class="in"><p><span data-maj></span> · chiffres de marché mis à jour à chaque publication des rapports.</p>Site indépendant, sans lien avec les plateformes citées. Sources : <a href="https://www.ifpi.org/global-music-report-2026-global-recorded-music-revenues-grow-6-4-as-record-companies-drive-innovation/">IFPI, Global Music Report 2026</a> · <a href="https://www.musicbusinessworldwide.com/the-music-industry-is-closing-in-on-a-billion-global-subscribers-with-spotify-out-in-front/">MIDiA Research via Music Business Worldwide</a> · <a href="https://snepmusique.com/">SNEP, bilan 2025</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001639920/000114036126040435/ef20084028_ex99-1.htm">Spotify, résultats T3 2026</a> · <a href="https://newsroom-deezer.com/">Deezer</a> · <a href="https://www.musicbusinessworldwide.com/tencent-music-generated-1-33b-in-q3-up-5-6-yoy-driven-by-ximalaya-acquisition-concerts-merch-and-super-vip-growth/">Tencent Music</a> · <a href="https://www.musicbusinessworldwide.com/youtube-music-and-premium-surpass-150-million-subscribers-globally/">YouTube</a> · <a href="https://newsroom.spotify.com/2026-03-11/loud-and-clear-music-economics-highlights/">Loud &amp; Clear 2026</a> · <a href="https://www.demandsage.com/spotify-stats/">DemandSage</a> · <a href="https://kworb.net/">Kworb</a> · <a href="https://developers.deezer.com/api">API Deezer</a>.</div></footer>
+</main>
+<script src="data.js"></script>
+<script src="data/live/live.js"></script>
+<script src="data/live/geo.js"></script>
+<script src="data/live/cumul.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/app.js"></script>
+<script src="assets/carte.js"></script>
+</body>
+</html>

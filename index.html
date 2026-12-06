@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html" aria-current="page">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html" aria-current="page">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="cartes.html">Cartes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
 <main>
 <section class="blk cream hero"><div class="in">
   <div class="herogrid">
@@ -44,6 +44,15 @@
     </div>
   </div>
 </div></section>
+<section class="blk dark"><div class="in">
+  <h2>Où le monde<br>écoute</h2>
+  <p class="sub">Écoutes des 200 titres en tête sur Spotify dans chaque pays, sur une journée. Cliquez sur un pays pour voir son classement.</p>
+  <div class="mapgrid">
+    <div class="card"><h3>Carte du monde</h3><p class="sub">Un carré par pays : plus il est foncé, plus le volume d'écoutes est élevé.</p><div id="home-map"></div></div>
+    <div class="card"><h3>Les dix premiers pays</h3><p class="sub">Écoutes du top 200 sur la journée.</p><div class="chart" id="home-top"></div></div>
+  </div>
+  <p style="margin-top:18px"><a class="btn" href="cartes.html" style="text-decoration:none;display:inline-block">Toutes les cartes</a></p>
+</div></section>
 <section class="blk cream"><div class="in">
   <h2>Prix et<br>rémunération</h2>
   <p class="sub">Ce que paie l'auditeur en France, et ce que touche un ayant droit pour mille écoutes.</p>
@@ -74,6 +83,10 @@
 </main>
 <script src="data.js"></script>
 <script src="data/live/live.js"></script>
+<script src="data/live/geo.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/carte.js"></script>
 </body>
 </html>

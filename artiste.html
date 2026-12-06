@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html" aria-current="page">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html" aria-current="page">Artistes</a><a class="l" href="cartes.html">Cartes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
 <main>
 <section class="blk dark hero"><div class="in">
   <p class="lead" id="art-empty" hidden>Aucun artiste sélectionné. <a href="artistes.html">Chercher un artiste</a></p>
@@ -17,7 +17,9 @@
     <div class="arthead"><div id="a-photo" hidden></div><div><p class="eyebrow"><span id="art-rank"></span><span id="art-genre" hidden></span></p><h1 class="small" id="art-name"></h1></div></div>
     <p class="lead" id="art-bio" hidden></p>
     <p class="credit" id="art-bio-src" hidden></p>
-    <div class="grid kpis" id="art-key"></div>
+    <div id="art-id-box" hidden><h3 style="margin-top:30px">Fiche d'identité</h3><dl class="idcard" id="art-id"></dl><p class="credit">État civil : Wikidata. Premières sorties : catalogue Deezer, qui peut dater une réédition plutôt que la parution d'origine.</p></div>
+    <h3 style="margin-top:30px">Chiffres cumulés, source par source</h3>
+    <div class="grid kpis" id="art-key" style="margin-top:12px"></div>
     <div id="art-charts-box" hidden><h3 id="art-charts-title" style="margin-top:28px"></h3><ul class="chips" id="art-charts"></ul></div>
     <p class="extlinks" id="art-links" hidden><span>Ouvrir sur :</span> </p>
   </div>
@@ -37,6 +39,17 @@
     </div>
   </div>
   <p class="credit" id="sp-note"></p>
+</div></section>
+<section class="blk dark" id="sec-geo" hidden><div class="in">
+  <h2>Où on<br>l'écoute</h2>
+  <p class="sub">Ses écoutes Spotify pays par pays, d'après le classement quotidien de chaque pays suivi.</p>
+  <div class="grid kpis" id="ag-cards" style="margin-top:0"></div>
+  <div class="tabs" role="group" aria-label="Choisir la mesure affichée sur la carte" id="ag-tabs"><button type="button" data-geo="cumul">Écoutes cumulées</button><button type="button" data-geo="jour">Écoutes du jour</button><button type="button" data-geo="part">Part du pays</button></div>
+  <div class="mapgrid">
+    <div class="card"><h3>Carte du monde</h3><p class="sub">Un carré par pays : plus il est foncé, plus l'artiste y est écouté.</p><div id="ag-map"></div></div>
+    <div class="card"><h3>Ses dix premiers pays</h3><p class="sub">Selon la mesure choisie.</p><div class="chart" id="ag-top"></div></div>
+  </div>
+  <p class="credit" id="ag-note"></p>
 </div></section>
 <section class="blk cream" id="sec-youtube" hidden><div class="in">
   <h2>Sur YouTube</h2>
@@ -82,7 +95,12 @@
 </main>
 <script src="data.js"></script>
 <script src="data/live/live.js"></script>
+<script src="data/live/geo.js"></script>
+<script src="data/live/cumul.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/carte.js"></script>
 <script src="assets/artiste.js"></script>
 </body>
 </html>

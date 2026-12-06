@@ -1,6 +1,7 @@
 // Met à jour les données « vivantes » du site :  node scripts/update.js
 // - écoutes Spotify et vues YouTube par artiste, titres les plus écoutés, classements du jour
 //   Spotify et Apple Music (source : kworb.net) et classement Deezer (source : api.deezer.com)
+// - écoutes par pays : classement Spotify du jour de chaque pays (data/live/geo.js)
 // - data.js à partir des CSV du dossier data/
 // Aucune dépendance : Node 18 ou plus. Lancé chaque jour par .github/workflows/update-data.yml.
 const fs = require('fs');
@@ -77,6 +78,76 @@ async function deezer() {
   if (liste.length < 20) throw new Error('Deezer : seulement ' + liste.length + ' lignes');
   return { date: '', liste };
 }
+// ---------- Écoutes par pays ----------
+// Classement Spotify du jour de chaque pays publié par kworb.net : on en tire, pays par pays,
+// les dix premiers titres, le volume d'écoutes du classement et, pour chaque artiste présent,
+// ses écoutes du jour dans le pays. Un titre partagé compte en entier pour chacun de ses artistes.
+const PAYS = 'us gb ar au at by be bo br bg ca cl co cr cy cz dk do ec eg sv ee fi fr de gr gt hn hk hu is in id ie il it jp kz lv lt lu my mt mx ma nl nz ni ng no pk pa py pe ph pl pt ro ru sa sg sk za kr es se ch tw th tr ua ae uy ve vn'.split(' ');
+async function geo() {
+  const pays = {}, artistes = {}, limite = Date.now() - 12 * 86400000;
+  for (const code of PAYS) {
+    try {
+      const html = await page('https://kworb.net/spotify/country/' + code + '_daily.html');
+      const date = (html.match(/Spotify Daily Chart - [^<|]*? - (\d{4})\/(\d{2})\/(\d{2})/) || []).slice(1).join('-');
+      // Certains classements ne sont plus alimentés : on écarte ceux qui datent de plus de douze jours.
+      if (!date || new Date(date + 'T00:00:00Z').getTime() < limite) { await pause(150); continue; }
+      const top = []; let total = 0, n = 0;
+      for (const c of rows(html)) {
+        const rang = num(c[0]), ecoutes = num(c[6]); if (rang == null || ecoutes == null || !c[2]) continue;
+        const liens = [...c[2].matchAll(/<a href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)];
+        const titre = liens.filter((l) => l[1].includes('/track/')).map((l) => decode(l[2]))[0] || '';
+        const arts = liens.filter((l) => l[1].includes('/artist/')).map((l) => [(l[1].match(/artist\/([A-Za-z0-9]+)/) || [])[1], decode(l[2])]).filter((a) => a[0]);
+        if (!titre) continue;
+        total += ecoutes; n++;
+        if (top.length < 10) top.push([arts.map((a) => a[1]).join(', '), titre, ecoutes]);
+        for (const a of arts) {
+          const f = artistes[a[0]] || (artistes[a[0]] = [a[1], {}]), p = f[1][code] || (f[1][code] = [0, rang, 0]);
+          p[0] += ecoutes; p[2]++;
+        }
+      }
+      if (n >= 20) pays[code] = { d: date, s: total, n, top };
+    } catch (e) { console.error('Pays ' + code + ' : ' + e.message); }
+    await pause(250);
+  }
+  if (Object.keys(pays).length < 30) throw new Error('seulement ' + Object.keys(pays).length + ' pays lisibles');
+  for (const id of Object.keys(artistes)) for (const c of Object.keys(artistes[id][1])) if (!pays[c]) delete artistes[id][1][c];
+  for (const id of Object.keys(artistes)) if (!Object.keys(artistes[id][1]).length) delete artistes[id];
+  return { maj: new Date().toISOString(), pays, artistes };
+}
+
+// ---------- Écoutes cumulées par pays ----------
+// Pour chaque pays, kworb.net additionne les écoutes de chaque titre pendant ses jours de présence
+// dans le classement quotidien. On les regroupe par artiste suivi (en milliers d'écoutes).
+// Ces pages sont lourdes : un septième des pays est relu chaque jour, tous le sont donc chaque semaine.
+async function cumul(live, g, complet) {
+  const fichier = path.join(root, 'data', 'live', 'cumul.js');
+  let c = null;
+  try { const t = fs.readFileSync(fichier, 'utf8'); c = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) {}
+  if (!c || !c.a) { c = { maj: {}, pays: {}, a: {} }; complet = true; }
+  const suivis = new Set(live.artistes.map((a) => a[0])), codes = Object.keys(g.pays), tour = Math.floor(Date.now() / 86400000) % 7;
+  let lus = 0;
+  for (let i = 0; i < codes.length; i++) {
+    const code = codes[i]; if (!complet && c.maj[code] && i % 7 !== tour) continue;
+    try {
+      const html = await page('https://kworb.net/spotify/country/' + code + '_daily_totals.html');
+      const somme = {}; let total = 0;
+      for (const l of rows(html)) {
+        const n = num(l[l.length - 1]); if (n == null || !l[0]) continue;
+        total += n;
+        for (const m of l[0].matchAll(/artist\/([A-Za-z0-9]+)/g)) if (suivis.has(m[1])) somme[m[1]] = (somme[m[1]] || 0) + n;
+      }
+      if (total <= 0) throw new Error('page vide');
+      for (const id of Object.keys(c.a)) delete c.a[id][code];
+      for (const id of Object.keys(somme)) { const k = Math.round(somme[id] / 1000); if (k > 0) (c.a[id] || (c.a[id] = {}))[code] = k; }
+      c.pays[code] = Math.round(total / 1e6); c.maj[code] = new Date().toISOString().slice(0, 10); lus++;
+    } catch (e) { console.error('Cumul ' + code + ' : ' + e.message); }
+    await pause(400);
+  }
+  for (const id of Object.keys(c.a)) if (!suivis.has(id) || !Object.keys(c.a[id]).length) delete c.a[id];
+  fs.writeFileSync(fichier, '// Fichier généré par scripts/update.js : ne pas modifier à la main.' + String.fromCharCode(10) + 'window.STREAMING_CUMUL = ' + JSON.stringify(c) + ';' + String.fromCharCode(10));
+  console.log('cumul.js : ' + lus + ' pays relus, ' + Object.keys(c.a).length + ' artistes');
+}
+
 // ---------- Fiches détaillées des artistes les plus écoutés ----------
 // Pour chacun : ses titres et albums sur Spotify, ses vidéos sur YouTube (source : kworb.net).
 // Les 200 premiers sont relus chaque jour ; les suivants par tranches de 100, à tour de rôle :
@@ -152,6 +223,7 @@ async function images(live) {
   const voulus = new Map();
   for (const c of Object.values(live.classements)) for (const r of c.liste.slice(0, 50)) voulus.set(cleTitre(r[2], r[3]), [premier(r[2]), r[3]]);
   for (const r of live.titres.slice(0, 50)) voulus.set(cleTitre(r[0], r[1]), [premier(r[0]), r[1]]);
+  for (const p of Object.values((live.geo && live.geo.pays) || {})) for (const r of p.top.slice(0, 3)) voulus.set(cleTitre(r[0], r[1]), [premier(r[0]), r[1]]);
   for (const [k, v] of voulus) {
     if (k in t) continue;
     const d = await dz('search/track?limit=1&q=' + encodeURIComponent(v[0] + ' ' + v[1].replace(/\s*[(\[].*$/, ''))); appels++;
@@ -181,11 +253,19 @@ function csv() {
   const jour = new Date().toISOString().slice(0, 10); am.date = af.date = dz.date = jour;
   const live = { maj: new Date().toISOString(), source: 'kworb.net, api.deezer.com', artistes: a, titres: t, youtube: yt,
     classements: { spotify_monde: monde, spotify_france: france, apple_monde: am, apple_france: af, deezer_monde: dz } };
+  let g = null;
+  try { g = await geo(); } catch (e) { console.error('Carte non mise à jour : ' + e.message); }
+  if (g) Object.defineProperty(live, 'geo', { value: g, enumerable: false });
   try { live.images = await images(live); Object.assign(live.images.t, Object.fromEntries(Object.entries(deezer.pochettes || {}).filter(([k]) => !live.images.t[k]))); }
   catch (e) { live.images = anciennes(); console.error('Images non mises à jour : ' + e.message); }
   if (!process.argv.includes('--sans-fiches')) { try { live.fiches = await fiches(live); } catch (e) { console.error('Fiches non mises à jour : ' + e.message); } }
   if (!live.fiches) { try { live.fiches = fs.readdirSync(path.join(root, 'data', 'artistes')).map((f) => f.replace(/\.js$/, '')); } catch (e) { live.fiches = []; } }
   fs.mkdirSync(path.join(root, 'data', 'live'), { recursive: true });
   fs.writeFileSync(path.join(root, 'data', 'live', 'live.js'), '// Fichier généré par scripts/update.js : ne pas modifier à la main.\nwindow.STREAMING_LIVE = ' + JSON.stringify(live) + ';\n');
+  if (g) {
+    fs.writeFileSync(path.join(root, 'data', 'live', 'geo.js'), '// Fichier généré par scripts/update.js : ne pas modifier à la main.' + String.fromCharCode(10) + 'window.STREAMING_GEO = ' + JSON.stringify(g) + ';' + String.fromCharCode(10));
+    console.log('geo.js : ' + Object.keys(g.pays).length + ' pays, ' + Object.keys(g.artistes).length + ' artistes');
+  }
+  if (g && !process.argv.includes('--sans-cumul')) { try { await cumul(live, g, process.argv.includes('--cumul-complet')); } catch (e) { console.error('Cumul non mis à jour : ' + e.message); } }
   console.log('live.js : ' + yt.length + ' artistes YouTube, ' + am.liste.length + '/' + af.liste.length + ' titres Apple Music, ' + dz.liste.length + ' titres Deezer, ' + a.length + ' artistes, ' + t.length + ' titres, classements du ' + monde.date + ' (monde) et du ' + france.date + ' (France)');
 })().catch((e) => { console.error('Mise à jour échouée : ' + e.message); process.exit(1); });

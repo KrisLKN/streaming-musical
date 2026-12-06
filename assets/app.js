@@ -3,12 +3,14 @@
   'use strict';
   var CSV = window.STREAMING_CSV || {}, LIVE = window.STREAMING_LIVE || null;
   var NS = 'http://www.w3.org/2000/svg', CUR = null, redraws = [];
+  var I = window.I18N || { lang: 'fr', T: function (t) { var a = arguments; return t.replace(/\{(\d)\}/g, function (_, i) { return a[+i + 1]; }); } };
+  var T = I.T, LOC = I.lang === 'en' ? 'en-US' : 'fr-FR';
 
   // ---------- Outils ----------
-  var fr = function (n, d) { return Number(n).toLocaleString('fr-FR', { maximumFractionDigits: d == null ? 2 : d }); };
+  var fr = function (n, d) { return Number(n).toLocaleString(LOC, { maximumFractionDigits: d == null ? 2 : d }); };
   var sign = function (n) { return (n > 0 ? '+' : '') + fr(n, 1) + ' %'; };
   // Écoutes exprimées en millions dans les données Kworb
-  var listens = function (m) { return m >= 1000 ? fr(m / 1000, 1) + ' Md' : fr(m, 1) + ' M'; };
+  var listens = function (m) { return m >= 1000 ? fr(m / 1000, 1) + ' ' + T('Md') : fr(m, 1) + ' M'; };
   var norm = function (t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
   var el = function (id) { return document.getElementById(id); };
   // Images : photos d'artistes et pochettes servies par Deezer, repérées par leur identifiant
@@ -49,7 +51,7 @@
   function css(name) { return getComputedStyle(CUR || document.documentElement).getPropertyValue(name).trim(); }
   function longDate(iso) {
     var d = new Date(iso.length === 10 ? iso + 'T00:00:00Z' : iso);
-    return isNaN(d) ? '' : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return isNaN(d) ? '' : d.toLocaleDateString(LOC, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   }
   function tooltip(box) {
     var t = h('div', { class: 'tip' }); t.hidden = true; box.appendChild(t);
@@ -79,7 +81,7 @@
   }
   function kcard(target, lab, val, unit, chg, rest) {
     var card = h('div', { class: 'card kpi' }); card.appendChild(h('div', { class: 'lab' }, lab));
-    var v = h('div', { class: 'val' }, val + ' '); v.appendChild(h('small', {}, unit)); card.appendChild(v);
+    var v = h('div', { class: 'val' }, val + ' '); v.appendChild(h('small', {}, T(unit))); card.appendChild(v);
     var c = h('div', { class: 'chg' }); if (chg) c.appendChild(h('span', { class: chg.charAt(0) === '-' ? 'down' : 'up' }, chg));
     c.appendChild(document.createTextNode(rest || '')); card.appendChild(c); el(target).appendChild(card);
   }
@@ -87,17 +89,17 @@
     var tb = document.querySelector('#' + id + ' tbody'); tb.replaceChildren();
     rows.forEach(function (r, i) {
       var tr = h('tr');
-      cells(r, i).forEach(function (c) { var td = h('td', c[1] ? { class: c[1] === 1 ? 'n' : c[1] } : {}); if (c[0] instanceof Node) td.appendChild(c[0]); else td.textContent = c[0]; tr.appendChild(td); });
+      cells(r, i).forEach(function (c) { var td = h('td', c[1] ? { class: c[1] === 1 ? 'n' : c[1] } : {}); if (c[0] instanceof Node) td.appendChild(c[0]); else td.textContent = typeof c[0] === 'string' ? T(c[0]) : c[0]; tr.appendChild(td); });
       tb.appendChild(tr);
     });
   }
   // Barres horizontales en HTML
   function drawH(id, rows, lab, val, fmt, highlight) {
     var box = el(id); box.replaceChildren(); CUR = box;
-    var wrap = h('div', { class: 'hbar', role: 'img', 'aria-label': rows.map(function (r) { return r[lab] + ' ' + fmt(r[val]); }).join(', ') });
+    var wrap = h('div', { class: 'hbar', role: 'img', 'aria-label': rows.map(function (r) { return T(String(r[lab])) + ' ' + fmt(r[val]); }).join(', ') });
     var max = Math.max.apply(null, rows.map(function (r) { return +r[val]; }));
     rows.forEach(function (r) {
-      if (r.node) { var lc = h('div'); lc.appendChild(r.node); wrap.appendChild(lc); } else wrap.appendChild(h('div', {}, r[lab]));
+      if (r.node) { var lc = h('div'); lc.appendChild(r.node); wrap.appendChild(lc); } else wrap.appendChild(h('div', {}, T(String(r[lab]))));
       var tr = h('div', { class: 'track' }), b = h('div', { class: 'bar' + (highlight && r[lab] !== highlight ? ' ctx' : '') });
       b.style.width = (+r[val] / max * 100) + '%'; tr.appendChild(b); wrap.appendChild(tr);
       wrap.appendChild(h('div', { class: 'num' }, fmt(r[val])));
@@ -129,7 +131,7 @@
       }
       g.addEventListener('pointermove', function (e) {
         var lines = parts.map(function (p) { return p.name + ' : ' + fr(p.get(r)) + ' ' + unit; });
-        if (parts.length > 1) lines.push('Total : ' + fr(acc) + ' ' + unit);
+        if (parts.length > 1) lines.push(T('Total : {0}', fr(acc) + ' ' + unit));
         tip.show(e, r[xKey], lines);
       });
       g.addEventListener('pointerleave', tip.hide);
@@ -137,11 +139,11 @@
     });
   }
 
-  window.SD = { LIVE: LIVE, IMG: IMG, fr: fr, sign: sign, listens: listens, norm: norm, el: el, h: h, kcard: kcard, fill: fill, thumb: thumb, artThumb: artThumb, trkThumb: trkThumb, withThumb: withThumb, drawBars: drawBars, drawH: drawH, longDate: longDate, redraws: redraws };
+  window.SD = { LIVE: LIVE, IMG: IMG, fr: fr, sign: sign, listens: listens, norm: norm, el: el, h: h, kcard: kcard, fill: fill, thumb: thumb, artThumb: artThumb, trkThumb: trkThumb, withThumb: withThumb, drawBars: drawBars, drawH: drawH, longDate: longDate, redraws: redraws, T: T, lang: I.lang, loc: LOC, tooltip: tooltip, parse: parse };
 
   // ---------- Date de mise à jour ----------
   document.querySelectorAll('[data-maj]').forEach(function (e) {
-    e.textContent = LIVE ? 'Écoutes mises à jour le ' + longDate(LIVE.maj) : 'Données d’écoute indisponibles';
+    e.textContent = LIVE ? T('Écoutes mises à jour le {0}', longDate(LIVE.maj)) : T('Données d’écoute indisponibles');
   });
 
   // ---------- Images décoratives : collages et bandeau d'artistes ----------
@@ -158,7 +160,7 @@
       var row = h('div', { class: 'row' }), list = LIVE.artistes.slice(0, 60).filter(function (a) { return IMG.a[norm(a[1]).trim()]; }).slice(0, 16);
       list.concat(list).forEach(function (a, i) {
         var l = h('a', { href: 'artiste.html#' + encodeURIComponent(a[0]) }); if (i >= list.length) { l.setAttribute('aria-hidden', 'true'); l.setAttribute('tabindex', '-1'); }
-        l.appendChild(artThumb(a[1], 84)); l.appendChild(h('b', {}, a[1])); l.appendChild(h('small', {}, listens(a[2]) + ' d’écoutes')); row.appendChild(l);
+        l.appendChild(artThumb(a[1], 84)); l.appendChild(h('b', {}, a[1])); l.appendChild(h('small', {}, T('{0} d’écoutes', listens(a[2])))); row.appendChild(l);
       });
       strip.appendChild(row);
     }
@@ -170,19 +172,18 @@
     var FRA = {}; parse('france_snep').forEach(function (r) { FRA[r.id] = +r.valeur; });
     var shares = parse('parts_marche'), subs = parse('abonnes_plateformes');
     var leader = shares.filter(function (r) { return r.service.indexOf('Autres') !== 0; }).sort(function (a, b) { return b.part - a.part; })[0];
-    el('lead').textContent = 'En 2025, la musique enregistrée a rapporté ' + fr(G.revenu, 1) + ' milliards de dollars dans le monde, dont ' + fr(G.part_streaming, 1) +
-      ' % grâce au streaming. ' + fr(G.abonnes_midia, 1) + ' millions de personnes paient un abonnement, et ' + fr(leader.part, 1) + ' % d’entre elles sont chez ' + leader.service + '.';
-    kcard('gkpis', 'Revenus mondiaux de la musique', fr(G.revenu, 1), 'Md$', sign(G.croissance), ' en 2025 · IFPI');
-    kcard('gkpis', 'Part du streaming', fr(G.part_streaming, 1), '%', '', 'des revenus mondiaux en 2025 · IFPI');
-    kcard('gkpis', 'Abonnés payants dans le monde', fr(G.abonnes_midia, 1), 'M', sign(G.croissance_abonnes), ' en 2025 · MIDiA');
-    kcard('gkpis', 'Part du numéro un, ' + leader.service, fr(leader.part, 1), '%', '', 'des abonnés payants · fin 2025 · MIDiA');
-    kcard('fr', 'Chiffre d’affaires 2025', fr(FRA.ca), 'M€', sign(FRA.croissance), ' sur un an');
-    kcard('fr', 'Abonnements payants', fr(FRA.abonnements, 1), 'M', '', 'contre ' + fr(FRA.abonnements_2024, 1) + ' M en 2024');
-    kcard('fr', 'Part du streaming', fr(FRA.part_streaming, 1), '%', '', 'du chiffre d’affaires');
-    kcard('fr', 'Écoutes en streaming', fr(FRA.ecoutes), 'Md', '', 'dont ' + fr(FRA.ecoutes_payantes) + ' Md par des abonnés payants');
-    fill('tb-listed', subs, function (r) { return [[r.plateforme], [fr(r.abonnes_m, 1), 1], [r.periode_abonnes], [r.ca === '' ? 'non publié séparément' : fr(r.ca) + ' ' + r.unite_ca, 1], [r.var_ca === '' ? 'n. c.' : sign(+r.var_ca), 1]]; });
+    el('lead').textContent = T('En 2025, la musique enregistrée a rapporté {0} milliards de dollars dans le monde, dont {1} % grâce au streaming. {2} millions de personnes paient un abonnement, et {3} % d’entre elles sont chez {4}.', fr(G.revenu, 1), fr(G.part_streaming, 1), fr(G.abonnes_midia, 1), fr(leader.part, 1), leader.service);
+    kcard('gkpis', T('Revenus mondiaux de la musique'), fr(G.revenu, 1), 'Md$', sign(G.croissance), T(' en 2025 · IFPI'));
+    kcard('gkpis', T('Part du streaming'), fr(G.part_streaming, 1), '%', '', T('des revenus mondiaux en 2025 · IFPI'));
+    kcard('gkpis', T('Abonnés payants dans le monde'), fr(G.abonnes_midia, 1), 'M', sign(G.croissance_abonnes), T(' en 2025 · MIDiA'));
+    kcard('gkpis', T('Part du numéro un, {0}', leader.service), fr(leader.part, 1), '%', '', T('des abonnés payants · fin 2025 · MIDiA'));
+    kcard('fr', T('Chiffre d’affaires 2025'), fr(FRA.ca), 'M€', sign(FRA.croissance), T(' sur un an'));
+    kcard('fr', T('Abonnements payants'), fr(FRA.abonnements, 1), 'M', '', T('contre {0} M en 2024', fr(FRA.abonnements_2024, 1)));
+    kcard('fr', T('Part du streaming'), fr(FRA.part_streaming, 1), '%', '', T('du chiffre d’affaires'));
+    kcard('fr', T('Écoutes en streaming'), fr(FRA.ecoutes), 'Md', '', T('dont {0} Md par des abonnés payants', fr(FRA.ecoutes_payantes)));
+    fill('tb-listed', subs, function (r) { return [[r.plateforme], [fr(r.abonnes_m, 1), 1], [r.periode_abonnes], [r.ca === '' ? 'non publié séparément' : fr(r.ca) + ' ' + T(r.unite_ca), 1], [r.var_ca === '' ? 'n. c.' : sign(+r.var_ca), 1]]; });
     fill('tb-markets', parse('marches_top10'), function (r) { return [[r.rang, 1], [r.pays], [r.croissance === '' ? 'n. c.' : sign(+r.croissance), 1]]; });
-    fill('tb-prices', parse('prix_france'), function (r) { return [[r.plateforme], [(+r.prix).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' €', 1], [r.catalogue], [r.qualite]]; });
+    fill('tb-prices', parse('prix_france'), function (r) { return [[r.plateforme], [(+r.prix).toLocaleString(LOC, { minimumFractionDigits: 2 }) + ' €', 1], [r.catalogue], [r.qualite]]; });
     var pct = function (v) { return fr(v, 1) + ' %'; };
     drawH('ch-share', shares, 'service', 'part', pct, leader.service);
     drawH('ch-subs', subs, 'plateforme', 'abonnes_m', function (v) { return fr(v, 1) + ' M'; });
@@ -194,28 +195,28 @@
   if (el('kpis')) (function () {
     var kpi = parse('kpi_t3_2026'), K = {}; kpi.forEach(function (r) { K[r.id] = r; });
     var users = parse('utilisateurs_trimestriels'), rev = parse('revenus_annuels');
-    [['mau', 'Utilisateurs actifs mensuels', 'M'], ['subs', 'Abonnés Premium', 'M'], ['rev', 'Chiffre d’affaires', 'M€'],
-     ['gm', 'Taux de marge brute', '%'], ['opinc', 'Résultat opérationnel', 'M€'], ['fcf', 'Trésorerie disponible générée', 'M€']].forEach(function (c) {
-      var r = K[c[0]], val = c[2] === '%' ? (+r.t3_2026).toLocaleString('fr-FR', { minimumFractionDigits: 1 }) : fr(r.t3_2026);
+    [['mau', T('Utilisateurs actifs mensuels'), 'M'], ['subs', T('Abonnés Premium'), 'M'], ['rev', T('Chiffre d’affaires'), 'M€'],
+     ['gm', T('Taux de marge brute'), '%'], ['opinc', T('Résultat opérationnel'), 'M€'], ['fcf', T('Trésorerie disponible générée'), 'M€']].forEach(function (c) {
+      var r = K[c[0]], val = c[2] === '%' ? (+r.t3_2026).toLocaleString(LOC, { minimumFractionDigits: 1 }) : fr(r.t3_2026);
       var d = +r.t3_2026 - +r.t3_2025;
-      kcard('kpis', c[1], val, c[2], r.var_an !== '' ? ((+r.var_an > 0 ? '+' : '') + fr(+r.var_an) + ' %') : ((d > 0 ? '+' : '') + fr(d, 1) + ' pt'), ' sur un an · T3 2026');
+      kcard('kpis', c[1], val, c[2], r.var_an !== '' ? ((+r.var_an > 0 ? '+' : '') + fr(+r.var_an) + ' %') : ((d > 0 ? '+' : '') + fr(d, 1) + ' pt'), T(' sur un an · T3 2026'));
     });
     fill('tb-kpi', kpi, function (r) {
       var n = +r.var_an, ev = r.var_an === '' ? 'n. c.' : h('span', { class: n >= 0 ? 'up' : 'down' }, (n > 0 ? '+' : '') + fr(n) + ' %');
       return [[r.indicateur], [r.unite], [fr(r.t3_2025), 1], [fr(r.t2_2026), 1], [fr(r.t3_2026), 1], [ev, 1]];
     });
     var R = {}; parse('redevances_2025').forEach(function (r) { R[r.id] = +r.valeur; });
-    kcard('roy', 'Versé à l’industrie en 2025', 'plus de ' + fr(R.total), 'Md$', '', 'près de ' + fr(R.cumul) + ' Md$ depuis la création');
-    kcard('roy', 'Artistes à 100 000 $ ou plus', 'plus de ' + fr(R.a100k), '', '', 'générés sur Spotify seul en 2025');
-    kcard('roy', 'Artistes à plus d’un million $', 'plus de ' + fr(R.a1m), '', '', 'générés sur Spotify seul en 2025');
-    kcard('roy', 'Le 100 000ᵉ artiste', 'plus de ' + fr(R.rang100k), '$', '', 'générés en 2025, par rang de revenus');
+    kcard('roy', T('Versé à l’industrie en 2025'), T('plus de {0}', fr(R.total)), 'Md$', '', T('près de {0} Md$ depuis la création', fr(R.cumul)));
+    kcard('roy', T('Artistes à 100 000 $ ou plus'), T('plus de {0}', fr(R.a100k)), '', '', T('générés sur Spotify seul en 2025'));
+    kcard('roy', T('Artistes à plus d’un million $'), T('plus de {0}', fr(R.a1m)), '', '', T('générés sur Spotify seul en 2025'));
+    kcard('roy', T('Le 100 000ᵉ artiste'), T('plus de {0}', fr(R.rang100k)), '$', '', T('générés en 2025, par rang de revenus'));
 
     function drawUsers() {
       var box = el('ch-users'); box.replaceChildren(); CUR = box;
-      var series = [['mau', 'Utilisateurs actifs mensuels', css('--c1')], ['abonnes', 'Abonnés Premium', css('--c2')]];
+      var series = [['mau', T('Utilisateurs actifs mensuels'), css('--c1')], ['abonnes', T('Abonnés Premium'), css('--c2')]];
       legend(box, series.map(function (x) { return [x[1], x[2]]; }));
       var W = Math.max(280, box.clientWidth), H = 300, m = { t: 12, r: 44, b: 28, l: 44 };
-      var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Utilisateurs actifs mensuels et abonnés Premium de Spotify par trimestre, en millions' });
+      var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': T('Utilisateurs actifs mensuels et abonnés Premium de Spotify par trimestre, en millions') });
       var max = niceMax(Math.max.apply(null, users.map(function (r) { return +r.mau; })));
       var X = function (i) { return m.l + (W - m.l - m.r) * i / (users.length - 1); };
       var Y = function (v) { return H - m.b - (H - m.b - m.t) * v / max; };
@@ -234,7 +235,7 @@
         var b = svg.getBoundingClientRect(), px = (e.clientX - b.left) * W / b.width;
         var i = Math.max(0, Math.min(users.length - 1, Math.round((px - m.l) / (W - m.l - m.r) * (users.length - 1)))), r = users[i];
         guide.setAttribute('x1', X(i)); guide.setAttribute('x2', X(i)); guide.setAttribute('visibility', 'visible');
-        tip.show(e, r.trimestre, ['Utilisateurs actifs : ' + fr(r.mau) + ' M', 'Abonnés Premium : ' + fr(r.abonnes) + ' M', 'Part payante : ' + fr(r.abonnes / r.mau * 100, 1) + ' %']);
+        tip.show(e, I.lang === 'en' ? r.trimestre.replace(/^T/, 'Q') : r.trimestre, [T('Utilisateurs actifs : {0} M', fr(r.mau)), T('Abonnés Premium : {0} M', fr(r.abonnes)), T('Part payante : {0} %', fr(r.abonnes / r.mau * 100, 1))]);
       });
       svg.addEventListener('pointerleave', function () { tip.hide(); guide.setAttribute('visibility', 'hidden'); });
     }
@@ -242,13 +243,13 @@
       drawUsers();
       drawBars('ch-rev', rev, 'annee', [
         { name: 'Premium', color: '--c1', get: function (r) { return +(r.total - r.publicite).toFixed(3); } },
-        { name: 'Publicité', color: '--c2', get: function (r) { return +r.publicite; } }
-      ], 'Md€', 'Chiffre d’affaires annuel de Spotify en milliards d’euros, Premium et publicité', 1);
-      drawBars('ch-staff', parse('effectifs'), 'annee', [{ name: 'Salariés', color: '--c1', get: function (r) { return +r.salaries; } }], '', 'Nombre de salariés de Spotify par année', 0);
+        { name: T('Publicité'), color: '--c2', get: function (r) { return +r.publicite; } }
+      ], T('Md€'), T('Chiffre d’affaires annuel de Spotify en milliards d’euros, Premium et publicité'), 1);
+      drawBars('ch-staff', parse('effectifs'), 'annee', [{ name: T('Salariés'), color: '--c1', get: function (r) { return +r.salaries; } }], '', T('Nombre de salariés de Spotify par année'), 0);
       drawH('ch-traffic', parse('trafic_pays'), 'pays', 'part', function (v) { return fr(v, 1) + ' %'; });
       if (LIVE) drawH('ch-artists', LIVE.artistes.slice(0, 15).map(function (a) { return { n: a[1], v: a[2], node: withThumb(artThumb(a[1], 30), a[1]) }; }), 'n', 'v', listens);
     }
-    if (LIVE) fill('tb-songs', LIVE.titres.slice(0, 15), function (t, i) { return [[i + 1, 1], [withThumb(trkThumb(t[0], t[1], 38), t[1])], [t[0]], [fr(t[2] / 1e9, 2) + ' Md', 1]]; });
+    if (LIVE) fill('tb-songs', LIVE.titres.slice(0, 15), function (t, i) { return [[i + 1, 1], [withThumb(trkThumb(t[0], t[1], 38), t[1])], [t[0]], [fr(t[2] / 1e9, 2) + ' ' + T('Md'), 1]]; });
     draw(); redraws.push(draw);
   })();
 
@@ -266,12 +267,12 @@
     function suggest() {
       var res = find(q.value); sugg.replaceChildren();
       res.forEach(function (it) {
-        var b = h('button', { type: 'button' }); b.appendChild(withThumb(artThumb(it.a[1], 34), it.a[1])); b.appendChild(h('small', {}, listens(it.a[2]) + ' d’écoutes'));
+        var b = h('button', { type: 'button' }); b.appendChild(withThumb(artThumb(it.a[1], 34), it.a[1])); b.appendChild(h('small', {}, T('{0} d’écoutes', listens(it.a[2]))));
         b.addEventListener('click', function () { show(it); });
         var li = h('li'); li.appendChild(b); sugg.appendChild(li);
       });
       if (q.value.trim() && !res.length) {
-        var li = h('li', { class: 'none' }, 'Aucun résultat parmi les ' + fr(A.length) + ' artistes les plus écoutés. Appuyez sur Entrée pour ouvrir sa fiche avec les données Deezer et Apple Music.'); sugg.appendChild(li);
+        var li = h('li', { class: 'none' }, T('Aucun résultat parmi les {0} artistes les plus écoutés. Appuyez sur Entrée pour ouvrir sa fiche avec les données Deezer et Apple Music.', fr(A.length))); sugg.appendChild(li);
       }
       return res;
     }
@@ -285,7 +286,7 @@
         var tr = h('tr'), b = h('a', { href: 'artiste.html#' + encodeURIComponent(it.a[0]), class: 'linkbtn' }, it.a[1]);
         var td = h('td'); td.appendChild(withThumb(artThumb(it.a[1], 38), b));
         tr.appendChild(h('td', { class: 'n' }, it.i + 1)); tr.appendChild(td);
-        tr.appendChild(h('td', { class: 'n' }, listens(it.a[2]))); tr.appendChild(h('td', { class: 'n' }, fr(it.a[3], 2) + ' M'));
+        var yt = YT[it.n]; tr.appendChild(h('td', { class: 'n' }, listens(it.a[2]))); tr.appendChild(h('td', { class: 'n' }, yt ? listens(yt.v) : T('n. c.'))); tr.appendChild(h('td', { class: 'n' }, fr(it.a[3], 2) + ' M'));
         tr.appendChild(h('td', { class: 'n' }, fr((it.a[6] || 0) / it.a[2] * 100, 0) + ' %')); tb.appendChild(tr);
       });
       shown += 50; el('more').hidden = shown >= index.length;
@@ -300,23 +301,23 @@
       if (m === '=') return h('span', { class: 'muted' }, '=');
       if (/^\+/.test(m)) return h('span', { class: 'up' }, '▲ ' + m.slice(1));
       if (/^-/.test(m)) return h('span', { class: 'down' }, '▼ ' + m.slice(1));
-      return h('span', { class: 'tag' }, m === 'NEW' ? 'nouveau' : m === 'RE' ? 'retour' : m);
+      return h('span', { class: 'tag' }, m === 'NEW' ? T('nouveau') : m === 'RE' ? T('retour') : m);
     };
-    var NAMES = { spotify_monde: 'Spotify · Monde', spotify_france: 'Spotify · France', apple_monde: 'Apple Music · Monde', apple_france: 'Apple Music · France', deezer_monde: 'Deezer · Monde' };
+    var NAMES = { spotify_monde: T('Spotify · Monde'), spotify_france: 'Spotify · France', apple_monde: T('Apple Music · Monde'), apple_france: 'Apple Music · France', deezer_monde: T('Deezer · Monde') };
     function pick(key) {
       var c = C[key], L = c.liste, has = function (k) { return L.some(function (r) { return r[k] != null; }); };
       document.querySelectorAll('[data-chart]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-chart') === key ? 'true' : 'false'); });
-      el('chart-date').textContent = NAMES[key] + ' · ' + (key.indexOf('spotify') === 0 ? 'classement du ' : 'relevé le ') + longDate(c.date);
+      el('chart-date').textContent = NAMES[key] + ' · ' + T(key.indexOf('spotify') === 0 ? 'classement du {0}' : 'relevé le {0}', longDate(c.date));
       el('c-cards').replaceChildren();
-      ['Numéro un', 'Numéro deux', 'Numéro trois'].forEach(function (lab, i) { if (L[i]) { kcard('c-cards', lab, L[i][3], '', '', L[i][2]); var cd = el('c-cards').lastChild; cd.querySelector('.val').className = 'val txt'; cd.classList.add('podium'); cd.insertBefore(trkThumb(L[i][2], L[i][3], 0), cd.firstChild); } });
-      if (has(6)) kcard('c-cards', 'Écoutes du numéro un', fr(L[0][6] / 1e6, 2), 'M', '', 'sur la journée');
+      [T('Numéro un'), T('Numéro deux'), T('Numéro trois')].forEach(function (lab, i) { if (L[i]) { kcard('c-cards', lab, L[i][3], '', '', L[i][2]); var cd = el('c-cards').lastChild; cd.querySelector('.val').className = 'val txt'; cd.classList.add('podium'); cd.insertBefore(trkThumb(L[i][2], L[i][3], 0), cd.firstChild); } });
+      if (has(6)) kcard('c-cards', T('Écoutes du numéro un'), fr(L[0][6] / 1e6, 2), 'M', '', T('sur la journée'));
       var t = el('tb-chart'); t.classList.toggle('no-streams', !has(6)); t.classList.toggle('no-days', !has(4)); t.classList.toggle('no-move', !L.some(function (r) { return r[1]; }));
       el('chart-note').hidden = has(6);
       fill('tb-chart', L.slice(0, 50), function (r) { return [[r[0], 1], [r[1] ? mv(r[1]) : '', 'n'], [withThumb(trkThumb(r[2], r[3], 40), r[3])], [r[2]], [r[6] == null ? 'n. c.' : fr(r[6]), 1], [r[7] == null ? 'n. c.' : fr(r[7] / 1e6, 1) + ' M', 1], [r[4] == null ? 'n. c.' : fr(r[4]), 1]]; });
     }
     document.querySelectorAll('[data-chart]').forEach(function (b) { b.addEventListener('click', function () { pick(b.getAttribute('data-chart')); }); });
     pick('spotify_monde');
-    fill('tb-alltime', LIVE.titres.slice(0, 50), function (t, i) { return [[i + 1, 1], [withThumb(trkThumb(t[0], t[1], 40), t[1])], [t[0]], [fr(t[2] / 1e9, 2) + ' Md', 1], [fr(t[3] / 1e6, 2) + ' M', 1]]; });
+    fill('tb-alltime', LIVE.titres.slice(0, 50), function (t, i) { return [[i + 1, 1], [withThumb(trkThumb(t[0], t[1], 40), t[1])], [t[0]], [fr(t[2] / 1e9, 2) + ' ' + T('Md'), 1], [fr(t[3] / 1e6, 2) + ' M', 1]]; });
   })();
 
   var to; window.addEventListener('resize', function () { clearTimeout(to); to = setTimeout(function () { redraws.forEach(function (f) { f(); }); }, 150); });

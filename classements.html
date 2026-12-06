@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html" aria-current="page">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="cartes.html">Cartes</a><a class="l" href="classements.html" aria-current="page">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
 <main>
 <section class="blk cream hero"><div class="in">
   <p class="eyebrow"><span>Spotify</span><span>Apple Music</span><span>Deezer</span><span data-maj></span></p>
@@ -29,6 +29,17 @@
   </div>
   <p class="credit">Images : photos et pochettes fournies par Deezer.</p>
 </div></section>
+<section class="blk mint"><div class="in">
+  <h2>Pays<br>par pays</h2>
+  <p class="sub">Le classement Spotify du jour de chaque pays suivi.</p>
+  <div class="mapgrid">
+    <div class="card"><h3>Carte du monde</h3><p class="sub">Un carré par pays : plus il est foncé, plus le volume d'écoutes du top 200 est élevé. Cliquez sur un pays.</p><div id="pm-map"></div></div>
+    <div class="card"><h3 id="pm-title"></h3><p class="sub" id="pm-date"></p><h3 style="font-size:14px;margin-bottom:8px">Artistes les plus écoutés du jour</h3><div class="chart" id="pm-arts"></div></div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><h3>Les dix premiers titres du pays</h3>
+    <table id="tb-pm"><thead><tr><th class="n">#</th><th>Titre</th><th>Artiste</th><th class="n">Écoutes du jour</th></tr></thead><tbody></tbody></table>
+  </div>
+</div></section>
 <section class="blk dark"><div class="in">
   <h2>Depuis<br>toujours</h2>
   <p class="sub">Les 50 titres les plus écoutés de l'histoire de Spotify, avec leur rythme actuel.</p>
@@ -40,6 +51,10 @@
 </main>
 <script src="data.js"></script>
 <script src="data/live/live.js"></script>
+<script src="data/live/geo.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
+<script src="assets/carte.js"></script>
 </body>
 </html>

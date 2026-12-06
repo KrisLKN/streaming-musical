@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html" aria-current="page">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html" aria-current="page">Artistes</a><a class="l" href="cartes.html">Cartes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html">Sources</a></nav></header>
 <main>
 <section class="blk cream hero"><div class="in">
   <div class="herogrid">
@@ -28,9 +28,9 @@
 </div></section>
 <section class="blk mint"><div class="in">
   <h2>Les plus<br>écoutés</h2>
-  <p class="sub">Classement par écoutes cumulées sur Spotify, en comptant les titres où l'artiste est invité. Cliquez sur un nom pour ouvrir sa fiche.</p>
+  <p class="sub">Classement par écoutes cumulées sur Spotify, en comptant les titres où l'artiste est invité, avec les vues cumulées de ses clips sur YouTube. Cliquez sur un nom pour ouvrir sa fiche, sa carte du monde et ses chiffres sur chaque plateforme.</p>
   <div class="card scroll">
-    <table id="tb-artists"><thead><tr><th class="n">#</th><th>Artiste</th><th class="n">Écoutes cumulées</th><th class="n">Par jour</th><th class="n">Part en invité</th></tr></thead><tbody></tbody></table>
+    <table id="tb-artists"><thead><tr><th class="n">#</th><th>Artiste</th><th class="n">Écoutes Spotify cumulées</th><th class="n">Vues YouTube cumulées</th><th class="n">Écoutes par jour</th><th class="n">Part en invité</th></tr></thead><tbody></tbody></table>
   </div>
   <p class="credit">Images : photos et pochettes fournies par Deezer.</p>
   <p style="margin-top:16px"><button class="btn" id="more" type="button">Afficher 50 artistes de plus</button></p>
@@ -39,6 +39,8 @@
 </main>
 <script src="data.js"></script>
 <script src="data/live/live.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

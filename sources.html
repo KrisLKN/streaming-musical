@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html" aria-current="page">Sources</a></nav></header>
+<header class="nav"><nav class="in" aria-label="Pages du site"><a class="brand" href="index.html">Streaming en chiffres</a><a class="l" href="index.html">Marché</a><a class="l" href="artistes.html">Artistes</a><a class="l" href="cartes.html">Cartes</a><a class="l" href="classements.html">Classements</a><a class="l" href="spotify.html">Spotify</a><a class="l" href="sources.html" aria-current="page">Sources</a></nav></header>
 <main>
 <section class="blk cream hero"><div class="in">
   <div class="herogrid">
@@ -46,7 +46,7 @@
 
   <h2>Ce qui se met<br>à jour seul</h2>
   <div class="grid two">
-    <div class="card"><h3>Chaque jour, automatiquement</h3><p class="sub">Un programme planifié sur GitHub relit les écoutes par artiste, les titres les plus écoutés et les classements du jour, puis republie le site. Le profil Deezer d'un artiste est lu en direct à chaque recherche.</p></div>
+    <div class="card"><h3>Chaque jour, automatiquement</h3><p class="sub">Un programme planifié sur GitHub relit les écoutes par artiste, les titres les plus écoutés, les classements du jour et les écoutes par pays qui alimentent les cartes, puis republie le site. Le profil Deezer d'un artiste, son catalogue Apple et sa fiche d'identité sont lus en direct à chaque visite.</p></div>
     <div class="card"><h3>À chaque nouveau rapport, à la main</h3><p class="sub">Les chiffres de marché (IFPI, MIDiA, SNEP), les résultats trimestriels des plateformes, les prix et la rémunération par écoute ne changent que quelques fois par an : il faut modifier le fichier CSV correspondant.</p></div>
   </div>
   <details>
@@ -61,6 +61,7 @@
       <li>La série d'utilisateurs commence en 2023 : pour 2021-2022, le tableau de l'agrégateur contenait des valeurs incohérentes et n'a pas été repris.</li>
       <li>Chiffre d'affaires 2024 : l'agrégateur donne deux valeurs (15,65 et 16,96 Md€) ; la valeur de 15,65 Md€, cohérente avec le détail Premium + publicité, a été retenue.</li>
       <li>Le chiffre d'affaires Premium annuel est calculé ici comme total moins publicité.</li>
+      <li>Les cartes reposent sur le classement quotidien Spotify de chaque pays (top 200). Les écoutes d'un titre partagé comptent en entier pour chacun de ses artistes, et celles faites hors classement ne sont pas comptées.</li>
       <li>Les fichiers CSV sont dans le dossier <a href="data/">data</a> du dépôt.</li>
     </ul>
   </details>
@@ -70,6 +71,8 @@
 </main>
 <script src="data.js"></script>
 <script src="data/live/live.js"></script>
+<script src="assets/en.js"></script>
+<script src="assets/i18n.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
